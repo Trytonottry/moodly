@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: moodly
+      POSTGRES_USER: moodly
+      POSTGRES_PASSWORD: moodlypass
+    volumes:
+      - postgres_/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://moodly:moodlypass@db:5432/moodly
+      - ENCRYPTION_KEY=your-32-byte-key-here================================
+    depends_on:
+      - db
+      - redis
+
+  worker:
+    build: .
+    command: celery -A workers.celery_tasks worker -l info
+    depends_on:
+      - redis
+
+volumes:
+  postgres_

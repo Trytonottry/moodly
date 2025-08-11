@@ -1,0 +1,26 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Moodly API",
+    "description": "💙 Moodly — Emotional Health Tracker API...",
+    "version": "1.0.0",
+    "license": { "name": "MIT", "url": "https://opensource.org/licenses/MIT" }
+  },
+  "tags": [
+    { "name": "Mood Tracking", "description": "Добавление, просмотр записей" }
+  ],
+  "paths": {
+    "/api/mood/": {
+      "post": {
+        "summary": "Добавить запись о настроении",
+        "requestBody": { ... },
+        "responses": {
+          "201": {
+            "description": "Запись успешно создана",
+            "content": { "application/json": { "example": { "id": 1, "mood_score": 7 } } }
+          }
+        }
+      }
+    }
+  }
+}
