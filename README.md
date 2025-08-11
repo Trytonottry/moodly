@@ -6,7 +6,6 @@
 [![Built With](https://img.shields.io/badge/built%20with-FastAPI-green)](https://fastapi.tiangolo.com)
 [![React Native](https://img.shields.io/badge/framework-React_Native-20232A?logo=react)](https://reactnative.dev)
 [![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?logo=docker&logoColor=white)](https://www.docker.com/)
-[![CI/CD](https://github.com/ваш-ник/moodly/actions/workflows/ci.yml/badge.svg)](https://github.com/Trytonottry/moodly/actions)
 
 ---
 
